@@ -12,6 +12,7 @@ public class DrawPanel extends JPanel {
 
     public DrawPanel(int x, int y, CarModel model) {
         this.model = model;
+        model.addListener(this);
 
         this.setDoubleBuffered(true);
         this.setPreferredSize(new Dimension(x, y));
@@ -29,7 +30,10 @@ public class DrawPanel extends JPanel {
             ex.printStackTrace();
         }
     }
-
+    @Override
+    public void onModelChanged() {
+        repaint();
+    }
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
