@@ -2,8 +2,8 @@ public class CarApplication {
     public static void main(String[] args) {
         CarModel model = new CarModel(800, 560);
 
-        Volvo240 volvo = new Volvo240();
-        Saab95 saab = new Saab95();
+        Car volvo = CarFactory.createVolvo240();
+        Car saab = CarFactory.createSaab95();
 
         volvo.setX(0);
         volvo.setY(0);
