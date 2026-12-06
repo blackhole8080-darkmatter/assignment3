@@ -4,7 +4,7 @@ import java.io.IOException;
 import javax.imageio.ImageIO;
 import javax.swing.*;
 
-public class DrawPanel extends JPanel {
+public class DrawPanel extends JPanel implements CarListener {
     private CarModel model;
 
     private BufferedImage volvoImage;
