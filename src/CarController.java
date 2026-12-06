@@ -23,7 +23,7 @@ public class CarController {
         @Override
         public void actionPerformed(ActionEvent e) {
             model.update();
-            view.repaint();
+            
         }
     }
 
