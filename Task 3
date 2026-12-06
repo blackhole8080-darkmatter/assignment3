@@ -1,1 +1,22 @@
+Observer:
+Is there any place where you are already using this pattern, whether intentionally or not? Which design problems did you solve by using it?
+- No, in the Task 2 design, CarController still tells CarView to repaint, or DrawPanel reads from CarModel directly rather than CarModel pushing state updates to listeners.
+Is there any place where you can improve your design by using this pattern? Which design problems would you solve by using it? If not, why would your design not be improved by using it?
+- Yes. CarModel can maintain a list of observer/listener interfaces (such as CarListener) implemented by view components like DrawPanel or CarView, and then it can notify them whenever cars move or are being added or removed. 
+Design problem solved: Reduces coupling of CarModel updates from UI repainting. Multiple views or listeners can react to model changes automatically without CarController manually triggering repaints on every timer tick or button press.
 
+
+Factory Method:
+Is there any place where you are already using this pattern, whether intentionally or not? Which design problems did you solve by using it?
+- No. Concrete car subclasses (such as Volvo240 and Saab95) are instantiated directly via constructor calls inside CarApplication or CarController rather than through a factory method.
+Is there any place where you can improve your design by using this pattern? Which design problems would you solve by using it? If not, why would your design not be improved by using it?
+- Yes. Introducing a CarFactory (factory method) centralizes the creation of Volvo240, Saab95, and any future car models.
+Design problem solved: In simple words it redeuces the scattering of a common logic. Now adding new car types becomes much cleaner and follows the Open/Closed Principle (OCP)
+
+
+Bridge:
+Is there any place where you are already using this pattern, whether intentionally or not? Which design problems did you solve by using it?
+- No. Having Car implement Movable or separating CarModel from CarView is standard interface implementation and MVC separation, not the Bridge pattern.
+Is there any place where you can improve your design by using this pattern? Which design problems would you solve by using it? If not, why would your design not be improved by using it?
+- No, it is not needed for the current design. The application's primary focus should be on separating model, view, and controller responsibilities and supporting multiple car types, which MVC, Observer, and Factory already address effectively.
+Adding a Bridge abstraction/implementation split would introduce unnecessary classes and indirection without solving a real problem here.
