@@ -21,7 +21,10 @@ public class CarView extends JFrame {
     private final JButton rightButton = new JButton("→ Turn right →");
     private final JButton turboOnButton = new JButton("Saab Turbo on");
     private final JButton turboOffButton = new JButton("Saab Turbo off");
-
+    
+    private final JButton addCarButton = new JButton("Add car");
+    private final JButton removeCarButton = new JButton("Remove car");
+    
     private final JButton startButton = new JButton("Start all cars");
     private final JButton stopButton = new JButton("Stop all cars");
 
@@ -82,6 +85,11 @@ public class CarView extends JFrame {
         stopButton.setForeground(Color.BLACK);
         stopButton.setPreferredSize(new Dimension(X / 5 - 15, 200));
         this.add(stopButton);
+        JPanel carManagementPanel = new JPanel(new GridLayout(1, 2));
+
+        carManagementPanel.add(addCarButton);
+        carManagementPanel.add(removeCarButton);
+        this.add(carManagementPanel);
 
         gasButton.addActionListener(e -> carC.gas(gasAmount));
         brakeButton.addActionListener(e -> carC.brake(gasAmount));
@@ -94,7 +102,10 @@ public class CarView extends JFrame {
 
         startButton.addActionListener(e -> carC.startAllCars());
         stopButton.addActionListener(e -> carC.stopAllCars());
-
+        
+        addCarButton.addActionListener(e -> carC.addCar());
+        removeCarButton.addActionListener(e -> carC.removeCar());
+        
         this.pack();
 
         Dimension dim = Toolkit.getDefaultToolkit().getScreenSize();

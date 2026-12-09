@@ -58,4 +58,20 @@ public class CarController {
     public void setSaabTurboOff() {
         model.setTurboOff();
     }
+    
+    public void addCar() {
+     if (model.getCars().size() >= 10) {
+        return;
+     }
+
+     if (model.getCars().size() % 2 == 0) {
+        model.addCar(CarFactory.createVolvo240());
+     } else {
+        model.addCar(CarFactory.createSaab95());
+     }
+    }
+
+    public void removeCar() {
+     model.removeCar();
+    }
 }

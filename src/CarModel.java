@@ -5,6 +5,7 @@ public class CarModel {
     private final List<CarListener> listeners = new ArrayList<>();
     private final int width;
     private final int height;
+    private static final int MAX_CARS = 10;
 
     public CarModel(int width, int height) {
         this.cars = new ArrayList<>();
@@ -21,10 +22,13 @@ public class CarModel {
           }
       }
     public void addCar(Car car) {
-        cars.add(car);
-        notifyListeners();
-    }
+     if (cars.size() >= MAX_CARS) {
+        return;
+     }
 
+     cars.add(car);
+     notifyListeners();
+    }
     public void update() {
         for (Car car : cars) {
             car.move();
@@ -91,6 +95,15 @@ public class CarModel {
             }
         }
         notifyListeners();
+    }
+
+    public void removeCar() {
+     if (cars.isEmpty()) {
+        return;
+     }
+
+     cars.remove(cars.size() - 1);
+     notifyListeners();
     }
 
     public ArrayList<Car> getCars() {
